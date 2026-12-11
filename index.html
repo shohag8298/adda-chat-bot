@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adda Chat</title>
+<style>
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{background:#087e66;padding:18px;font-size:22px}
+#chat{height:70vh;overflow:auto;padding:12px}
+.msg{padding:13px;margin:10px 0;border-radius:15px;max-width:85%;white-space:pre-wrap}
+.bot{background:#293c54}
+.user{background:#087e66;margin-left:auto}
+form{display:flex;padding:12px;gap:8px}
+input{flex:1;min-width:0;padding:14px;border:0;border-radius:20px}
+button{padding:12px;background:#08a77e;color:white;border:0;border-radius:20px}
+</style>
+</head>
+<body>
+<header>🤖 Adda Chat Bot ❤️</header>
+<div id="chat">
+<div class="msg bot">আসসালামু আলাইকুম! ❤️
+আমি তোমার Adda Bot।
+আড্ডা শুরু করো!
+
+!help লিখে কমান্ড দেখো।</div>
+</div>
+<form id="form">
+<input id="msg" placeholder="মেসেজ লিখো..." autocomplete="off">
+<button>Send</button>
+</form>
+<script>
+const chat=document.getElementById('chat');
+const input=document.getElementById('msg');
+
+function add(text,type){
+let d=document.createElement('div');
+d.className='msg '+type;
+d.textContent=text;
+chat.appendChild(d);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function reply(s){
+s=s.toLowerCase().trim();
+if(s==='!help')return 'Commands:\n!help\n!joke\n!game\n!about';
+if(s==='!joke')return 'বন্ধু: কেমন আছিস? আমি: WiFi-এর মতো, মাঝে মাঝে Disconnect! 😂';
+if(s==='!game')return '🎮 Game: Quiz, Number Guess, Love Calculator';
+if(s==='!about')return 'আমি তোমার Adda Chat Bot! ❤️';
+if(s.includes('হ্যালো')||s.includes('hello'))return 'হ্যালো বন্ধু! কেমন আছো? 😍';
+if(s.includes('কেমন আছো'))return 'আমি ভালো আছি! তুমি কেমন? ❤️';
+if(s.includes('ভালোবাসি'))return 'আমিও তোমাকে ভালোবাসি বন্ধু! ❤️';
+return 'হাহাহা! 😂 আরও বলো বন্ধু, আড্ডা জমুক!';
+}
+
+document.getElementById('form').onsubmit=e=>{
+e.preventDefault();
+let s=input.value.trim();
+if(!s)return;
+add(s,'user');
+input.value='';
+setTimeout(()=>add(reply(s),'bot'),300);
+};
+</script>
+</body>
+</html>
